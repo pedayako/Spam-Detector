@@ -6,12 +6,12 @@ Trabalho final de Inteligência Artificial (DEIN0118, UFMA, 2026.2) — Parte 2:
 
 - **Modelo:** TF-IDF (palavras e bigramas) + 9 características numéricas + Multinomial Naive Bayes, treinado no [SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection).
 - **Interface:** Streamlit.
-- **Vídeo de demonstração:** _(colocar o link aqui)_
+- **Vídeo de demonstração:** [assistir no Google Drive](https://drive.google.com/file/d/180GMkXntJiGUN5lroIot_hP-IkRD7GvE/view?usp=sharing)
 - **Artigo:** [docs/artigo.pdf](docs/artigo.pdf)
 
 ---
 
-## ▶️ Como executar (recomendado: Docker)
+## Como executar (recomendado: Docker)
 
 Só é necessário ter o [Docker](https://docs.docker.com/get-docker/) instalado. Nenhuma outra configuração.
 
@@ -35,7 +35,7 @@ docker run --rm -p 8501:8501 detector-spam-sms
 
 > Se a porta 8501 já estiver em uso, troque o primeiro número, por exemplo `-p 8080:8501`, e abra http://localhost:8080.
 
-## 🐍 Executar sem Docker
+## Executar sem Docker
 
 Requer **Python 3.12 a 3.15**.
 
@@ -48,7 +48,7 @@ streamlit run app/app.py
 
 As versões em `requirements.txt` são **exatamente as usadas para exportar o modelo** (scikit-learn 1.9.1, numpy 2.5.5, joblib 1.6.0; veja `app/modelos/metadados_modelo.json`). Isso é necessário porque um arquivo `.joblib` só carrega na mesma versão do scikit-learn em que foi salvo.
 
-## ✅ Testes automatizados
+## Testes automatizados
 
 ```bash
 pip install -r requirements-dev.txt
@@ -59,7 +59,7 @@ Cobrem a classificação (spam/ham), as probabilidades, a explicação, a valida
 
 ---
 
-## 🗂️ Estrutura
+## Estrutura
 
 ```
 spam-detector/
@@ -84,7 +84,7 @@ spam-detector/
 └── requirements-dev.txt
 ```
 
-## 🔧 Como a aplicação usa o modelo
+## Como a aplicação usa o modelo
 
 O arquivo `melhor_modelo.joblib` é um `Pipeline` do scikit-learn que já contém **todo** o pré-processamento (TF-IDF, extração e normalização das características numéricas) e o classificador. A aplicação chama `predict_proba` direto nele, **sem reimplementar nenhum pré-processamento**, garantindo o mesmo tratamento do treino.
 
@@ -109,7 +109,7 @@ Nesta versão do projeto o modelo foi re-exportado de scikit-learn 1.6.1 para 1.
 3. Se mudar o `features.py`, copie a nova versão para `app/`.
 4. Rode `pytest -q` e reconstrua a imagem (`docker compose up --build`).
 
-## 🛡️ Validação de entradas
+## Validação de entradas
 
 | Entrada | Resposta |
 |---|---|
@@ -121,21 +121,21 @@ Nesta versão do projeto o modelo foi re-exportado de scikit-learn 1.6.1 para 1.
 | nenhuma palavra no vocabulário de treino | aviso de resultado pouco confiável |
 | probabilidade entre 30% e 70% | aviso de incerteza |
 
-## ⚠️ Limitações
+## Limitações
 
 - Funciona apenas com **inglês**; o dataset tem SMS antigos (Reino Unido e Singapura).
 - Não é um filtro de segurança: golpes novos ou bem escritos podem passar e mensagens legítimas podem ser marcadas como spam.
 - A decisão é estatística; não verifica remetente, links ou sites.
 - Mensagens curtas e ambíguas (por exemplo, com a palavra *free*) são menos confiáveis.
 
-## 🔒 Privacidade
+## Privacidade
 
 As mensagens são processadas em memória e **não são salvas nem registradas** pela aplicação.
 
-## ☁️ Publicar online (opcional, vale bônus)
+## Publicar online (opcional, vale bônus)
 
 **Streamlit Community Cloud** (grátis): suba o repositório no GitHub público, acesse https://share.streamlit.io, escolha o repositório e use `app/app.py` como arquivo principal. O `requirements.txt` da raiz é usado automaticamente. Em *Advanced settings*, escolha Python 3.12 ou mais novo.
 
-## 📚 Dados
+## Dados
 
 SMS Spam Collection v.1 (Almeida, Gómez Hidalgo & Yamakami, 2011), 5.574 mensagens em inglês, disponível no UCI Machine Learning Repository. Confirme a licença na página do dataset e cite a fonte no artigo.
