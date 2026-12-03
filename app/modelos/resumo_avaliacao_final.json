@@ -1,0 +1,30 @@
+{
+    "modelo_selecionado": "Multinomial Naive Bayes + Numéricas",
+    "criterio_selecao": "F1-score na validacao cruzada",
+    "quantidade_treinamento": 4126,
+    "quantidade_teste": 1032,
+    "f1_validacao": 0.9444790729265264,
+    "metricas_teste": {
+        "Accuracy": 0.9893410852713178,
+        "Precision": 0.968,
+        "Recall": 0.9453125,
+        "F1-score": 0.9565217391304348,
+        "AUC-ROC": 0.9893010232300885,
+        "Average Precision": 0.9731989092230225
+    },
+    "matriz_confusao": {
+        "verdadeiros_negativos": 900,
+        "falsos_positivos": 4,
+        "falsos_negativos": 7,
+        "verdadeiros_positivos": 121
+    },
+    "testes_personalizados": {
+        "total": 18,
+        "acertos": 18
+    },
+    "versoes": {
+        "sklearn_version": "1.6.1",
+        "numpy_version": "2.4.6",
+        "joblib_version": "1.6.0"
+    }
+}

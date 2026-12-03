@@ -1,0 +1,7 @@
+# Versões usadas para (re)exportar o modelo (ver app/modelos/metadados_modelo.json).
+# O pipeline salvo (.joblib) só carrega nas MESMAS versões de scikit-learn/numpy/joblib:
+# se atualizar estas bibliotecas, rode  python src/reexportar_modelo.py  de novo.
+scikit-learn==1.9.1
+numpy==2.5.5
+joblib==1.6.0
+streamlit==1.67.0

@@ -1,0 +1,7 @@
+services:
+  detector-spam:
+    build: .
+    image: detector-spam-sms
+    ports:
+      - "8501:8501"
+    restart: unless-stopped

@@ -1,0 +1,15 @@
+{
+    "modelo_selecionado": "Multinomial Naive Bayes + Numéricas",
+    "metrica_selecao": "f1",
+    "f1_validacao": 0.9444790729265264,
+    "quantidade_treinamento": 4126,
+    "quantidade_teste": 1032,
+    "folds": 5,
+    "random_state": 42,
+    "sklearn_version": "1.9.1",
+    "numpy_version": "2.5.5",
+    "joblib_version": "1.6.0",
+    "scipy_version": "1.18.1",
+    "python_version": "3.12.3",
+    "observacao": "Re-exportado com src/reexportar_modelo.py a partir da mesma configuração e dos mesmos dados do experimento original (scikit-learn 1.6.1)."
+}
